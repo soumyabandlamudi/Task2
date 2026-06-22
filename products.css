@@ -1,0 +1,157 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#F7F8FC;
+}
+
+
+
+header{
+    background:#0096c7;
+    height:70px;
+    padding:0 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+header h1{
+    font-size:28px;
+    color:#0e0d0d
+    
+}
+
+.nav-section{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.btn{
+    text-decoration:none;
+    background:#2d3436;
+    color:white;
+    padding:10px 18px;
+    border-radius:8px;
+}
+
+.search-box{
+    display:flex;
+    color:#636e72;
+    gap:10px;
+}
+
+.search-box input{
+    width:250px;
+    padding:10px;
+    border:1px solid #dcdde1;
+    border-radius:8px;
+}
+
+.search-box button{
+    background:#e84393;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+
+}
+
+
+#products{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    padding:25px;
+}
+
+
+
+.product{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+}
+
+.product:hover{
+    transform:translateY(-8px);
+}
+
+.image-box{
+    background:#f0f0f0;
+    padding:20px;
+    height:250px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.image{
+    width:90%;
+    height:220px;
+    object-fit:contain;
+}
+
+.product-info{
+    padding:18px;
+}
+
+.title{
+    font-size:22px;
+    color:#222;
+    margin-bottom:8px;
+}
+
+.price{
+    color:#FF6584;
+    Font-size:20px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.description{
+    color:#666;
+    line-height:1.5;
+    
+}
+
+.view-btn{
+    width:100%;
+    margin-top:15px;
+    background:#6C63FF;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.view-btn:hover{
+    background:#4f46e5;
+}
+
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    gap:15px;
+}
+
+.search-box input{
+    width:170px;
+}
+
+}

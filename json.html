@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Store</title>
+    <link rel="stylesheet" href="products.css">
+    <script src="json.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Product Store</h1>
+
+    <div class="nav-section">
+        <a href="category.html" class="btn">Categories</a>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search products...">
+            <button onclick="searchProducts()">Search</button>
+        </div>
+    </div>
+</header>
+
+<div id="products"></div>
+
+<template id="product-template">
+    <div class="product">
+
+        <div class="image-box">
+            <img class="image">
+        </div>
+
+        <div class="product-info">
+            <h2 class="title"></h2>
+            <h3 class="price"></h3>
+            <p class="description"></p>
+
+            <button class="view-btn">
+                View Details
+            </button>
+        </div>
+
+    </div>
+</template>
+
+</body>
+</html>

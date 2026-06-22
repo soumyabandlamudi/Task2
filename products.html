@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+      <button class="button" onclick="history.back()">Back</button>
+        <style>
+            #product-detail-container{
+                height:500px;
+                width:400px;
+            }
+            h1{
+                color:rgb(202, 202, 42);
+            }
+            .button{
+              text-decoration:none;
+              background-color:cornflowerblue;
+              color:white;
+              padding:10px;
+              border-radius:5px;
+              cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Product Details</h1>
+        
+
+        <div id="product-detail-container">
+          <h2 id="detail-title">Loading product details...</h2>
+          <img id="detail-image" src="" alt="" width="300" height="300">
+          <p id="detail-price" style="font-weight: bold; font-size: 1.2rem;"></p>
+          <p id="detail-description"></p>
+          <p id="detail-category"></p>
+          <p id="detail-brand"></p>
+          <p id="detail-rating"></p>
+          <p id="detail-stock"></p>
+          <p id="detail-discount"></p>
+        </div>
+
+        <script>
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            async function loadProduct() {
+             try {
+                    let response = await fetch(
+                      `https://dummyjson.com/products/${productId}`
+                    );
+
+                    let product = await response.json();
+
+                   document.getElementById('detail-title').textContent =
+                     product.title;
+
+                   document.getElementById('detail-image').src =
+                     product.thumbnail;
+
+                   document.getElementById('detail-image').alt =
+                     product.title;
+
+                   document.getElementById('detail-price').textContent =
+                     `$${product.price}`;
+
+                   document.getElementById('detail-description').textContent =
+                      product.description;
+                      document.getElementById("detail-category").textContent =
+                   "Category: " + product.category;
+
+                          document.getElementById("detail-brand").textContent =
+                      "Brand: " + product.brand;
+
+                    document.getElementById("detail-rating").textContent =
+                      "Rating: " + product.rating;
+
+                   document.getElementById("detail-stock").textContent =
+                       "Stock: " + product.stock;
+
+                     document.getElementById("detail-discount").textContent =
+                        "Discount: " + product.discountPercentage + "%";
+                }
+    catch(error){
+        console.error(error);
+    }
+}
+loadProduct();
+        </script>
+    </body>
+</html>
